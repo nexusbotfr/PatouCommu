@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝐏𝐀𝐓𝐎𝐔 𝐂𝐎𝐌𝐌𝐔𝐍𝐈𝐓𝐘</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+    :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --accent: #3b82f6;
+        --discord: #5865F2;
+        --particle: rgba(59, 130, 246, 0.75);
+        --line: rgba(59, 130, 246, 0.20);
+    }
+
+    body.light {
+        --bg: #f3f4f6;
+        --card: #ffffff;
+        --text: #111827;
+        --particle: rgba(59, 130, 246, 0.65);
+        --line: rgba(59, 130, 246, 0.15);
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        transition: background 0.4s, color 0.4s;
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+    }
+
+    /* HEADER */
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 5vw;
+        position: fixed;
+        width: 100%;
+        box-sizing: border-box;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        background: rgba(15, 23, 42, 0.75);
+        z-index: 1000;
+    }
+
+    body.light header {
+        background: rgba(255, 255, 255, 0.8);
+    }
+
+    .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .logo-img {
+        height: 52px;
+        width: auto;
+        max-width: 200px;
+        display: block;
+        filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+    }
+
+    .logo-text {
+        font-weight: 200;
+        font-size: 30px;
+        white-space: nowrap;
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+    }
+
+    nav a {
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 600;
+        transition: color 0.2s;
+    }
+
+    nav a:hover {
+        color: var(--accent);
+    }
+
+    /* HERO */
+    .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 20px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.5rem, 6vw, 3.8rem);
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .hero p {
+        font-size: 1.25rem;
+        opacity: 0.85;
+        margin: 1.2rem 0 2rem;
+    }
+
+    .btn {
+        padding: 14px 50px;
+        border: none;
+        border-radius: 120px;
+        background: var(--accent);
+        color: white;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+
+    .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(59, 130, 246, 0.35);
+    }
+
+    /* SECTIONS */
+    section {
+        padding: 200px 24px;
+        max-width: 1200px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+    }
+
+    .card {
+        background: var(--card);
+        padding: 70px;
+        border-radius: 80px;
+        box-shadow: 0 30px 40px rgba(0, 0, 0, 0.411);
+        transition: transform 0.4s ease;
+        position: relative;
+        z-index: 2;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+    }
+
+    h2 {
+        margin-top: 0;
+        font-size: 2.4rem;
+    }
+
+    /* GRID */
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+    }
+
+    /* JOIN SECTION */
+    .join-section {
+        padding: 180px 24px 100px;
+        background: linear-gradient(to bottom, transparent 30%, rgba(88,101,242,0.06));
+    }
+
+    .join-card {
+        background: var(--card);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .join-header {
+        text-align: center;
+        padding: 50px 30px 20px;
+        background: linear-gradient(135deg, rgba(88,101,242,0.15), transparent);
+    }
+
+    .join-header h2 {
+        font-size: 2.8rem;
+        margin: 0 0 16px;
+        color: #5865F2;
+    }
+
+    .join-subtitle {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        margin: 0;
+    }
+
+    .join-content {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 50px;
+        padding: 30px 50px 60px;
+    }
+
+    .discord-widget {
+        flex: 1;
+        min-width: 360px;
+    }
+
+    .join-infos {
+        flex: 1;
+        min-width: 360px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .join-advantages {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 24px;
+        margin-bottom: 50px;
+    }
+
+    .advantage-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 1.08rem;
+    }
+
+    .advantage-item .icon {
+        font-size: 1.8rem;
+        min-width: 40px;
+    }
+
+    .btn-discord {
+        display: inline-block;
+        padding: 18px 48px;
+        font-size: 1.3rem;
+        background: #5865F2;
+        color: white;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: all 0.25s;
+        text-align: center;
+        margin: 0 auto 24px;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-discord:hover {
+        background: #4752c4;
+        transform: translateY(-4px);
+        box-shadow: 0 14px 35px rgba(88,101,242,0.45);
+    }
+
+    .small-note {
+        text-align: center;
+        font-size: 0.95rem;
+        opacity: 0.7;
+    }
+
+    /* FOOTER modifié */
+    footer {
+        text-align: center;
+        padding: 80px 20px 40px;
+        opacity: 0.7;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .creator-link {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.2s;
+    }
+
+    .creator-link:hover {
+        color: #60a5fa;
+        text-decoration: underline;
+    }
+
+    /* BACKGROUND ANIMATION */
+    .bg-animation {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: 
+            radial-gradient(circle at 20% 30%, rgba(59,130,246,0.18), transparent 40%),
+            radial-gradient(circle at 80% 70%, rgba(88,101,242,0.13), transparent 45%);
+        animation: move 18s infinite alternate ease-in-out;
+        pointer-events: none;
+    }
+
+    @keyframes move {
+        from { background-position: 0 0, 100% 100%; }
+        to   { background-position: 120% 60%, -20% 40%; }
+    }
+
+    /* Canvas pour particules + lignes */
+    #bg-canvas {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        pointer-events: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+        .join-content { flex-direction: column; padding: 30px 30px 50px; }
+        .join-advantages { grid-template-columns: 1fr; }
+        header { padding: 16px 6vw; }
+        nav { gap: 20px; }
+        .logo-img { height: 42px; }
+    }
+
+    @media (max-width: 680px) {
+        header { flex-wrap: wrap; padding: 16px 5vw; gap: 12px; }
+        nav { flex-wrap: wrap; justify-content: flex-end; }
+        .logo-img { height: 38px; }
+        .logo-text { font-size: 24px; }
+        .logo-container { gap: 10px; }
+        footer { padding: 60px 20px 30px; font-size: 0.9rem; }
+    }
+    </style>
+</head>
+<body>
+
+<div class="bg-animation"></div>
+<canvas id="bg-canvas"></canvas>
+
+<header>
+    <div class="logo-container">
+        <!-- Change le src par le vrai chemin de ton logo (jpg ou png) -->
+        <img src="logo-patou.png" alt="PATOU COMMUNITY Logo" class="logo-img">
+        <div class="logo-text">𝐏𝐀𝐓𝐎𝐔 𝐂𝐎𝐌𝐌𝐔𝐍𝐈𝐓𝐘</div>
+    </div>
+    <nav>
+        <a href="#about">À propos</a>
+        <a href="#join-discord">Rejoindre</a>
+        <button class="btn" onclick="toggleTheme()" aria-label="Changer de thème">🌙</button>
+    </nav>
+</header>
+
+<div class="hero">
+    <div>
+        <h1>La route nous rassemble</h1>
+        <p>Communauté moderne dédiée à Euro Truck Simulator 2</p>
+        <button class="btn" onclick="document.getElementById('join-discord').scrollIntoView({behavior: 'smooth'})">
+            Nous rejoindre
+        </button>
+    </div>
+</div>
+
+<section id="about">
+    <div class="card">
+        <h2>À propos</h2>
+        <p>
+            PATOU COMMUNITY est une communauté dédiée aux passionnés de camionnage virtuel.<br>
+            Convois réguliers, ambiance chill et respect mutuel.
+        </p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h3>🚛 Convois</h3>
+            <p>Organisation d'événements réguliers et variés.</p>
+        </div>
+        <div class="card">
+            <h3>🎮 Multijoueur</h3>
+            <p>Sessions fun, détendues et ouvertes à tous.</p>
+        </div>
+        <div class="card">
+            <h3>💬 Communauté</h3>
+            <p>Serveur Discord actif, bienveillant et organisé.</p>
+        </div>
+    </div>
+</section>
+
+<section id="join-discord" class="join-section">
+    <div class="join-card">
+        <div class="join-header">
+            <h2>Rejoins la PATOU COMMUNITY sur Discord</h2>
+            <p class="join-subtitle">
+                Convois quotidiens • Ambiance respectueuse • Événements réguliers • + de membres actifs
+            </p>
+        </div>
+
+        <div class="join-content">
+            <div class="discord-widget">
+                <iframe 
+                    src="https://discord.com/widget?id=1472237576315338773&theme=dark"
+                    width="100%" 
+                    height="440" 
+                    allowtransparency="true" 
+                    frameborder="0" 
+                    sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts">
+                </iframe>
+            </div>
+
+            <div class="join-infos">
+                <div class="join-advantages">
+                    <div class="advantage-item"><span class="icon">🚛</span><span>Convois organisés presque tous les soirs</span></div>
+                    <div class="advantage-item"><span class="icon">🎙️</span><span>Salons vocaux chill & respectueux</span></div>
+                    <div class="advantage-item"><span class="icon">🗺️</span><span>Parcours variés + skins communautaires</span></div>
+                    <div class="advantage-item"><span class="icon">🏆</span><span>Événements spéciaux & challenges</span></div>
+                </div>
+
+                <a href="https://discord.gg/VAXfQaQpMx" target="_blank" class="btn-discord">
+                    Rejoindre le serveur →
+                </a>
+
+                <p class="small-note">
+                    Invitation permanente – inscription rapide, aucune vérification lourde
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 PATOU COMMUNITY — Tous droits réservés<br>
+    Créé avec amour ❤️ par <a href="https://steamcommunity.com/profiles/76561198892088497/" target="_blank" class="creator-link">𝐁𝐑𝐀𝐓𝐎𝐍𝐘</a>
+</footer>
+
+<script>
+function toggleTheme() {
+    document.body.classList.toggle("light");
+    const btn = document.querySelector('button[onclick="toggleTheme()"]');
+    btn.textContent = document.body.classList.contains("light") ? "☀️" : "🌙";
+}
+
+// PARTICULES + LIGNES (canvas)
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+
+let w, h, particles = [];
+
+function resizeCanvas() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    initParticles();
+}
+
+function initParticles() {
+    particles = [];
+    const nb = Math.min(Math.floor(w * h / 10000), 160);
+
+    for (let i = 0; i < nb; i++) {
+        particles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.5,
+            vy: (Math.random() - 0.5) * 0.5,
+            r: Math.random() * 2 + 0.8,
+            opacity: Math.random() * 0.45 + 0.55
+        });
+    }
+}
+
+function animate() {
+    ctx.clearRect(0, 0, w, h);
+
+    ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--line').trim();
+    ctx.lineWidth = 0.7;
+
+    for (let i = 0; i < particles.length; i++) {
+        const p1 = particles[i];
+        for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const d = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+            if (d < 160) {
+                ctx.globalAlpha = (160 - d) / 160 * 0.6;
+                ctx.beginPath();
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.stroke();
+            }
+        }
+    }
+    ctx.globalAlpha = 1;
+
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--particle').trim();
+
+    particles.forEach(p => {
+        ctx.globalAlpha = p.opacity;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+    });
+
+    requestAnimationFrame(animate);
+}
+
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+initParticles();
+animate();
+</script>
+
+</body>
+</html>
